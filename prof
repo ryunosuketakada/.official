@@ -1,0 +1,477 @@
+import React, { useState, useEffect } from 'react';
+import { Globe, Menu, X, ArrowRight, Mail, Instagram, ExternalLink, ChevronRight, Play, Layers, Code, Music, PenTool } from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('home');
+  const [language, setLanguage] = useState('en'); // Default to English
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Handle scroll effect for header
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Content Data
+  const content = {
+    en: {
+      nav: {
+        home: 'Home',
+        academics: 'Academics',
+        creations: 'Creations',
+        ryu: 'RYU Percussion',
+        contact: 'Contact'
+      },
+      home: {
+        name: 'RYU',
+        role: 'Mathematician / Musician / Developer',
+        heroText: 'Bridging the gap between analytic number theory and acoustic perception.',
+        aboutTitle: 'About Me',
+        aboutText: "Born in 2007. Since childhood, I have held a strong interest in mathematics (particularly prime numbers and the Riemann zeta function) and music (piano, percussion, composition). Currently, focusing on the relationship between the two, I am pursuing new forms of expression that integrate them, such as probability/statistical composition using numerical algorithms and introducing auditory approaches to mathematics. I also focus on Gifted and STEAM education in Japan. My interests range from physics, topology, AI, and programming to oil painting, design, haiku, and Rubik's cubes. In October 2024, I founded the music brand 'RYU Percussion'.",
+        attributes: [
+            { label: 'Age', value: '18' },
+            { label: 'Status', value: 'First-year Economics Student' },
+            { label: 'Interests', value: 'Mathematical Musicology, Analytic Number Theory, AI, Physics' },
+            { label: 'Business', value: 'Representative of RYU Percussion' }
+        ],
+        skillsTitle: 'Skills',
+        skills: [
+          { category: 'Mathematics & Physics', items: 'Complex Analysis, Topology, Analytic Number Theory (ζ-function), Stochastic Processes, Group Theory, Acoustic Physics' },
+          { category: 'Music & Composition', items: 'Piano, Snare Drum, Mathematical Composition (Stochastic models, Xenakis methods), Sound Design' },
+          { category: 'Programming & AI', items: 'Python (NumPy, SciPy, TensorFlow), C++, Java, DSP, FFT, Deep Learning (RNN, VAE, GANs)' },
+          { category: 'Design & Languages', items: 'Oil Painting, Graphic Design. Languages: German, French, English, Japanese, Italian, Spanish' }
+        ],
+        projectsTitle: 'Projects',
+        coreResearchTitle: 'Core Research Themes',
+        researchThemes: [
+            { title: 'Sonification of Analytic Number Theory', desc: 'Correspondence between number theoretic structures (zeros of Riemann zeta function) and acoustic parameters.' },
+            { title: 'Algorithmic Composition', desc: 'Composition algorithms using stochastic methods (Xenakis), Markov chains, and non-Euclidean geometry.' },
+            { title: 'Acoustical Physics', desc: 'Quantitative evaluation of percussion acoustics and application to instrument design (RYU Percussion).' }
+        ]
+      },
+      academics: {
+        title: 'Academics',
+        subtitle: 'Research & Publications',
+        sections: [
+            { title: 'Research Notes', desc: 'Daily logs on mathematics and acoustic physics.', date: 'Ongoing' },
+            { title: 'Publications', desc: 'Sonification of Riemann Zeta Zeros: A Perceptual Analysis of Number Theoretic Structures (2025)', date: '2025' },
+            { title: 'Publications', desc: 'Quantitative Evaluation of Physical Impacts of Snare Drum Components on Acoustic Characteristics (2025)', date: '2025' }
+        ]
+      },
+      creations: {
+        title: 'Creations',
+        subtitle: 'Portfolio of Sound & Vision',
+        categories: [
+            { name: 'Music', icon: <Music />, desc: 'Original compositions, Piano & Percussion performances.' },
+            { name: 'Artworks', icon: <PenTool />, desc: 'Oil paintings and Mathematical Art gallery.' },
+            { name: 'Design', icon: <Layers />, desc: 'Graphic design and structural instrument design.' },
+            { name: 'Others', icon: <Code />, desc: 'Haiku, Programming projects, and experimental works.' }
+        ]
+      },
+      ryu: {
+        title: 'RYU Percussion',
+        subtitle: 'Physics-Based Instrument Design',
+        desc: 'Designing instruments based on acoustical physics. We handle design, manufacturing, performance, and branding.',
+        products: ['Snare Drum', 'Snare Stand', 'Percussion Mallets']
+      },
+      contact: {
+        title: 'Contact',
+        desc: 'For inquiries regarding research, collaboration, or musical activities.',
+        email: 'Get in touch via Email',
+        sns: 'Social Media'
+      }
+    },
+    jp: {
+      nav: {
+        home: 'Home',
+        academics: 'Academics',
+        creations: 'Creations',
+        ryu: 'RYU Percussion',
+        contact: 'Contact'
+      },
+      home: {
+        name: 'RYU',
+        role: 'Mathematician / Musician / Developer',
+        heroText: '数理的思考と感性の調和から、新たな価値と表現のかたちを創造する',
+        aboutTitle: 'About Me',
+        aboutText: "2007年生まれ。幼少期より数学（特に素数やリーマンゼータ関数）及び音楽（ピアノ、打楽器、作編曲）に強い興味を抱き、現在は両者の関係性に着目し、数的アルゴリズムによる確率・統計的作曲や、数学への聴覚的アプローチの導入など、両者を統合する新たな表現方法を追求している。また、日本におけるギフテッド教育およびSTEAM教育にも注目し、多様で創造的な教育像を模索。関心領域は、物理学、トポロジー、AI、プログラミングから、油絵、デザイン、俳句、ルービックキューブまで多岐にわたる。2024年10月には音楽ブランド「RYU Percussion」を立ち上げ、代表を務める。",
+        attributes: [
+            { label: 'Age', value: '18歳' },
+            { label: 'Status', value: '経済学部1年' },
+            { label: 'Interests', value: '数理音楽学 / 解析的数論 / AI / 物理学 / 芸術' },
+            { label: 'Business', value: 'RYU Percussion 代表' }
+        ],
+        skillsTitle: 'Skills',
+        skills: [
+          { category: '数学 & 物理学', items: '複素解析, トポロジー, 解析的数論, 確率過程, 音響物理学, 振動・波動論' },
+          { category: '音楽 & 作曲', items: 'ピアノ, パーカッション, 数理的作曲 (確率モデル・クセナキス的手法), 編曲, サウンドデザイン' },
+          { category: 'プログラミング & AI', items: 'Python (Numpy, Scipy, TensorFlow), C++, Java, DSP, 深層学習 (RNN, VAE, GANs)' },
+          { category: 'デザイン & 言語', items: '油絵, グラフィックデザイン. 対応言語: 独, 仏, 英, 日, 伊, 西' }
+        ],
+        projectsTitle: 'Projects',
+        coreResearchTitle: 'Core Research Themes',
+        researchThemes: [
+            { title: '解析的数論のソニフィケーション', desc: 'リーマンゼータ関数の零点分布や素数分布といった数論的構造と、音響パラメータの構造的対応を研究。' },
+            { title: 'アルゴリズミック作曲と数理モデル', desc: '確率論的手法（Stochastic Music）、マルコフ連鎖、群論などを用いた作曲アルゴリズムの構築。' },
+            { title: '音響物理学と楽器設計への応用', desc: '実験とシミュレーションによる打楽器の音響特性評価と、RYU Percussionへのフィードバック。' }
+        ]
+      },
+      academics: {
+        title: 'Academics',
+        subtitle: '学術活動 / 研究',
+        sections: [
+            { title: '研究記録 (Research Notes)', desc: '日々の研究や考察、学習の記録。', date: 'Ongoing' },
+            { title: '論文', desc: 'リーマンゼータ零点の多角的ソニフィケーション：相補的音響表現による数論的構造の知覚的解析 (2025)', date: '2025' },
+            { title: '論文', desc: 'スネアドラムの構成要素がその音響特性に与える物理的影響の定量的評価 (2025)', date: '2025' }
+        ]
+      },
+      creations: {
+        title: 'Creations',
+        subtitle: '創作活動 / ポートフォリオ',
+        categories: [
+            { name: '音楽 (Music)', icon: <Music />, desc: '作曲した楽曲の音源や演奏動画（ピアノ、打楽器）。' },
+            { name: 'アート (Artworks)', icon: <PenTool />, desc: '油絵や数学アートのギャラリー。' },
+            { name: 'デザイン (Design)', icon: <Layers />, desc: 'グラフィックデザインや楽器デザイン。' },
+            { name: 'その他 (Others)', icon: <Code />, desc: '俳句やプログラミング作品など。' }
+        ]
+      },
+      ryu: {
+        title: 'RYU Percussion',
+        subtitle: '音響物理学に基づく楽器設計',
+        desc: '音響物理学の知見に基づく楽器設計。設計、製作、演奏、販売、ブランディングを一貫して行う。',
+        products: ['Snare Drum', 'Snare Stand', 'Percussion Mallets']
+      },
+      contact: {
+        title: 'Contact',
+        desc: '研究に関するご質問、音楽活動へのご依頼などはこちらから。',
+        email: 'メールで問い合わせる',
+        sns: 'ソーシャルメディア'
+      }
+    }
+  };
+
+  const t = content[language];
+
+  // Helper component for navigation items
+  const NavItem = ({ id, label }) => (
+    <button
+      onClick={() => { setActiveTab(id); setIsMenuOpen(false); window.scrollTo(0,0); }}
+      className={`text-left w-full py-3 px-4 transition-all duration-300 group flex items-center justify-between ${
+        activeTab === id 
+        ? 'text-red-500 border-l-2 border-red-500 bg-neutral-900/50 pl-6' 
+        : 'text-neutral-400 hover:text-white hover:bg-neutral-900/30'
+      }`}
+    >
+      <span className="font-mono tracking-wider text-sm uppercase">{label}</span>
+      {activeTab === id && <ChevronRight size={14} className="text-red-500" />}
+    </button>
+  );
+
+  return (
+    <div className="min-h-screen bg-neutral-950 text-neutral-200 font-sans selection:bg-red-900 selection:text-white overflow-x-hidden">
+      
+      {/* Mobile Header */}
+      <div className={`lg:hidden fixed top-0 w-full z-50 flex justify-between items-center p-6 transition-all duration-300 ${scrolled ? 'bg-neutral-950/90 backdrop-blur-md border-b border-neutral-800' : 'bg-transparent'}`}>
+        <div className="font-bold text-xl tracking-tighter text-white">RYU<span className="text-red-600">.</span></div>
+        <div className="flex items-center gap-4">
+            <button onClick={() => setLanguage(l => l === 'en' ? 'jp' : 'en')} className="flex items-center gap-2 text-xs font-mono border border-neutral-700 rounded-full px-3 py-1 hover:border-red-500 transition-colors">
+                <Globe size={12} /> {language.toUpperCase()}
+            </button>
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-white">
+            {isMenuOpen ? <X /> : <Menu />}
+            </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      {isMenuOpen && (
+        <div className="fixed inset-0 bg-neutral-950 z-40 pt-24 px-8 lg:hidden">
+          <div className="flex flex-col gap-4">
+            {Object.entries(t.nav).map(([key, label]) => (
+              <NavItem key={key} id={key} label={label} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Desktop Sidebar */}
+      <div className="hidden lg:flex flex-col fixed left-0 top-0 h-full w-64 border-r border-neutral-900 bg-neutral-950 z-30">
+        <div className="p-10 mb-8">
+            <h1 className="font-bold text-4xl tracking-tighter text-white cursor-pointer" onClick={() => setActiveTab('home')}>
+                RYU<span className="text-red-600">.</span>
+            </h1>
+            <p className="text-neutral-500 text-xs mt-2 font-mono">EST. 2007</p>
+        </div>
+
+        <nav className="flex-1 flex flex-col gap-1 w-full">
+            {Object.entries(t.nav).map(([key, label]) => (
+              <NavItem key={key} id={key} label={label} />
+            ))}
+        </nav>
+
+        <div className="p-8 mt-auto">
+             <button 
+                onClick={() => setLanguage(l => l === 'en' ? 'jp' : 'en')} 
+                className="flex items-center gap-2 text-xs font-mono text-neutral-500 hover:text-red-500 transition-colors"
+            >
+                <Globe size={14} /> 
+                <span className={language === 'en' ? 'text-white' : ''}>EN</span> / <span className={language === 'jp' ? 'text-white' : ''}>JP</span>
+            </button>
+            <div className="mt-4 text-[10px] text-neutral-700 font-mono">
+                © 2025 RYU PERCUSSION
+            </div>
+        </div>
+      </div>
+
+      {/* Main Content Area */}
+      <main className="lg:ml-64 min-h-screen relative">
+        
+        {/* Background Decorative Elements */}
+        <div className="fixed top-0 left-0 w-full h-full pointer-events-none overflow-hidden opacity-20 z-0">
+            <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-red-900/20 rounded-full blur-[120px]"></div>
+            <div className="absolute bottom-[10%] left-[20%] w-[300px] h-[300px] bg-blue-900/10 rounded-full blur-[100px]"></div>
+        </div>
+
+        {/* Dynamic Content */}
+        <div className="relative z-10 p-6 pt-24 lg:p-20 max-w-5xl mx-auto animate-fade-in">
+          
+          {/* HOME PAGE */}
+          {activeTab === 'home' && (
+            <div className="space-y-24">
+              
+              {/* Hero Section */}
+              <section className="space-y-6 relative">
+                 <div className="absolute top-0 right-0 font-mono text-neutral-800 text-6xl opacity-20 -z-10 select-none hidden lg:block">
+                    01
+                 </div>
+                 <div className="inline-block px-3 py-1 bg-red-900/20 border border-red-900/30 text-red-500 text-xs font-mono tracking-widest uppercase mb-4">
+                    {t.home.role}
+                 </div>
+                 <h2 className="text-5xl lg:text-7xl font-bold text-white tracking-tight leading-[1.1]">
+                    {t.home.name} <span className="text-neutral-600 font-light">/</span> Percussion
+                 </h2>
+                 <p className="text-xl lg:text-2xl text-neutral-400 max-w-2xl leading-relaxed">
+                    {t.home.heroText}
+                 </p>
+              </section>
+
+              {/* About Me */}
+              <section className="grid lg:grid-cols-12 gap-12 border-t border-neutral-900 pt-12">
+                <div className="lg:col-span-4">
+                    <h3 className="text-xl font-bold text-white flex items-center gap-3">
+                        <span className="w-8 h-[1px] bg-red-600"></span> {t.home.aboutTitle}
+                    </h3>
+                </div>
+                <div className="lg:col-span-8 space-y-8">
+                    <p className="text-neutral-300 leading-relaxed whitespace-pre-line">
+                        {t.home.aboutText}
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {t.home.attributes.map((attr, idx) => (
+                            <div key={idx} className="bg-neutral-900/50 p-4 border border-neutral-800 hover:border-red-900/50 transition-colors">
+                                <span className="block text-xs font-mono text-neutral-500 uppercase mb-1">{attr.label}</span>
+                                <span className="block text-sm text-white font-medium">{attr.value}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+              </section>
+
+              {/* Skills */}
+              <section className="grid lg:grid-cols-12 gap-12 border-t border-neutral-900 pt-12">
+                <div className="lg:col-span-4">
+                    <h3 className="text-xl font-bold text-white flex items-center gap-3">
+                        <span className="w-8 h-[1px] bg-red-600"></span> {t.home.skillsTitle}
+                    </h3>
+                </div>
+                <div className="lg:col-span-8 space-y-6">
+                    {t.home.skills.map((skill, idx) => (
+                        <div key={idx} className="group">
+                            <h4 className="text-lg text-white font-medium mb-2 group-hover:text-red-500 transition-colors">{skill.category}</h4>
+                            <p className="text-sm text-neutral-400 font-mono leading-relaxed border-l border-neutral-800 pl-4 group-hover:border-red-800 transition-colors">
+                                {skill.items}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+              </section>
+
+              {/* Core Research Themes */}
+              <section className="grid lg:grid-cols-12 gap-12 border-t border-neutral-900 pt-12">
+                 <div className="lg:col-span-4">
+                    <h3 className="text-xl font-bold text-white flex items-center gap-3">
+                        <span className="w-8 h-[1px] bg-red-600"></span> {t.home.coreResearchTitle}
+                    </h3>
+                </div>
+                <div className="lg:col-span-8 grid gap-6">
+                    {t.home.researchThemes.map((theme, idx) => (
+                        <div key={idx} className="relative p-6 bg-neutral-900/30 border border-neutral-800 overflow-hidden group hover:bg-neutral-900/50 transition-all duration-500">
+                             <div className="absolute top-0 left-0 w-1 h-full bg-red-600 transform -translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                             <h4 className="text-lg font-bold text-white mb-2">{theme.title}</h4>
+                             <p className="text-neutral-400 text-sm leading-relaxed">{theme.desc}</p>
+                        </div>
+                    ))}
+                </div>
+              </section>
+
+            </div>
+          )}
+
+          {/* ACADEMICS PAGE */}
+          {activeTab === 'academics' && (
+            <div className="space-y-12 animate-slide-up">
+                 <div className="border-b border-neutral-800 pb-8">
+                    <h2 className="text-4xl lg:text-6xl font-bold text-white mb-2">{t.academics.title}</h2>
+                    <p className="text-red-500 font-mono text-sm">{t.academics.subtitle}</p>
+                </div>
+                
+                <div className="grid gap-8">
+                    {t.academics.sections.map((item, idx) => (
+                        <div key={idx} className="flex flex-col md:flex-row gap-6 p-6 border border-neutral-800 hover:border-red-900/50 bg-neutral-900/20 transition-all">
+                            <div className="md:w-32 pt-1">
+                                <span className="font-mono text-xs text-red-500 border border-red-900/30 px-2 py-1 rounded">{item.date}</span>
+                            </div>
+                            <div>
+                                <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+                                <p className="text-neutral-400 leading-relaxed">{item.desc}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+          )}
+
+           {/* CREATIONS PAGE */}
+           {activeTab === 'creations' && (
+            <div className="space-y-12 animate-slide-up">
+                 <div className="border-b border-neutral-800 pb-8">
+                    <h2 className="text-4xl lg:text-6xl font-bold text-white mb-2">{t.creations.title}</h2>
+                    <p className="text-red-500 font-mono text-sm">{t.creations.subtitle}</p>
+                </div>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                    {t.creations.categories.map((cat, idx) => (
+                        <div key={idx} className="group relative aspect-square md:aspect-video bg-neutral-900 border border-neutral-800 p-8 flex flex-col justify-end hover:bg-neutral-800 transition-colors cursor-pointer overflow-hidden">
+                            <div className="absolute top-6 right-6 text-neutral-700 group-hover:text-red-500 transition-colors">
+                                {cat.icon}
+                            </div>
+                            <div className="relative z-10">
+                                <h3 className="text-2xl font-bold text-white mb-2">{cat.name}</h3>
+                                <p className="text-sm text-neutral-400">{cat.desc}</p>
+                            </div>
+                            {/* Hover Effect Mesh */}
+                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-neutral-800/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+          )}
+
+          {/* RYU PERCUSSION PAGE */}
+          {activeTab === 'ryu' && (
+            <div className="space-y-12 animate-slide-up">
+                <div className="relative h-[40vh] bg-gradient-to-r from-red-900/20 to-neutral-900 rounded-lg border border-neutral-800 flex items-center justify-center overflow-hidden">
+                    <div className="text-center z-10">
+                        <h2 className="text-5xl lg:text-7xl font-bold text-white tracking-widest mb-4">RYU</h2>
+                        <p className="text-red-400 font-mono tracking-wider text-sm uppercase">Percussion Instruments</p>
+                    </div>
+                    {/* Abstract Circle */}
+                    <div className="absolute w-[600px] h-[600px] border border-neutral-700/30 rounded-full animate-spin-slow"></div>
+                </div>
+
+                <div className="grid lg:grid-cols-12 gap-12">
+                    <div className="lg:col-span-4">
+                        <h3 className="text-2xl font-bold text-white mb-4">{t.ryu.subtitle}</h3>
+                        <p className="text-neutral-400 mb-6">{t.ryu.desc}</p>
+                        <button className="flex items-center gap-2 text-white bg-red-600 hover:bg-red-700 px-6 py-3 rounded-sm transition-colors text-sm font-bold">
+                            View Online Store <ExternalLink size={16} />
+                        </button>
+                    </div>
+                    <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        {t.ryu.products.map((prod, idx) => (
+                            <div key={idx} className="aspect-[3/4] bg-neutral-900 border border-neutral-800 p-4 flex flex-col justify-between hover:border-red-900/50 transition-colors">
+                                <div className="w-full h-1/2 bg-neutral-800/50 flex items-center justify-center text-neutral-600 text-xs">
+                                    [Product Image]
+                                </div>
+                                <div>
+                                    <div className="text-xs font-mono text-red-500 mb-1">0{idx+1}</div>
+                                    <h4 className="text-white font-medium">{prod}</h4>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+          )}
+
+          {/* CONTACT PAGE */}
+          {activeTab === 'contact' && (
+            <div className="max-w-2xl mx-auto space-y-12 animate-slide-up py-12">
+                <div className="text-center space-y-4">
+                    <h2 className="text-4xl lg:text-5xl font-bold text-white">{t.contact.title}</h2>
+                    <p className="text-neutral-400">{t.contact.desc}</p>
+                </div>
+                
+                <div className="grid gap-6">
+                    <a href="mailto:example@email.com" className="flex items-center justify-between p-6 bg-neutral-900 border border-neutral-800 hover:border-red-500 transition-all group">
+                        <div className="flex items-center gap-4">
+                            <div className="p-3 bg-neutral-800 rounded-full text-white group-hover:bg-red-600 transition-colors"><Mail size={20} /></div>
+                            <span className="text-white font-medium">{t.contact.email}</span>
+                        </div>
+                        <ArrowRight className="text-neutral-600 group-hover:text-white transition-colors" />
+                    </a>
+                    
+                    <a href="https://www.instagram.com/ryu_percussion/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-6 bg-neutral-900 border border-neutral-800 hover:border-pink-600 transition-all group">
+                        <div className="flex items-center gap-4">
+                            <div className="p-3 bg-neutral-800 rounded-full text-white group-hover:bg-pink-600 transition-colors"><Instagram size={20} /></div>
+                            <span className="text-white font-medium">Instagram (@ryu_percussion)</span>
+                        </div>
+                        <ArrowRight className="text-neutral-600 group-hover:text-white transition-colors" />
+                    </a>
+                </div>
+            </div>
+          )}
+
+        </div>
+        
+        {/* Footer for mobile/bottom */}
+        <footer className="lg:hidden p-8 text-center text-[10px] text-neutral-700 font-mono border-t border-neutral-900 mt-12">
+             © 2025 RYU PERCUSSION
+        </footer>
+
+      </main>
+
+      {/* Global Styles for Animations */}
+      {/* 修正点: <style jsx global> から <style> に変更し、属性のエラーを回避しました。 */}
+      <style>{`
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+        .animate-spin-slow {
+            animation: spin 20s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default App;
